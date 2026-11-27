@@ -66,6 +66,8 @@ os arquivos legados e novos antes de removê-la e iniciar novamente.
 
 Atalhos existentes para main.py continuam abrindo a aplicação após uv sync.
 Para criar ou atualizar o atalho, inclusive o caminho do ícone, execute
-scripts/criar_atalho.bat. O novo atalho usa python -m ataflow e assets/icone.ico.
-Para o fluxo de bandeja, `scripts/criar_atalho.bat -Bandeja` cria um atalho
-adicional com pythonw.exe. Veja [o guia da bandeja](tray.md).
+scripts/criar_atalho.bat; o ícone continua em assets/icone.ico.
+O script agora atualiza o mesmo atalho **AtaFlow** para iniciar a bandeja com
+pythonw.exe. Use `scripts/criar_atalho.bat -Interface` para voltar à interface
+direta. `scripts/iniciar_ataflow.bat` inicia a bandeja sem depender do atalho.
+Veja [o guia da bandeja](tray.md).

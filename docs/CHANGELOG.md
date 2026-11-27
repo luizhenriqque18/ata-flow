@@ -6,8 +6,11 @@
   **Abrir AtaFlow**. O servidor respeita e reaplica as preferências existentes.
 - A interface aberta pela bandeja não disputa a porta HTTP; fechar a TUI mantém
   o MCP ativo. Sair da bandeja encerra HTTP sem interromper gravações da TUI.
-- Atalho opcional `scripts/criar_atalho.bat -Bandeja`, trava por base de dados,
-  ícone incluído no wheel e log com rotação. Entradas e atalhos antigos preservados.
+- Criador de atalhos com modo bandeja, trava por base de dados,
+  ícone incluído no wheel e log com rotação. Entradas antigas preservadas.
+- Script `scripts/iniciar_ataflow.bat` inicia a bandeja sem console; o criador
+  de atalhos reutiliza **AtaFlow.lnk** para esse fluxo. `-Interface` restaura
+  a abertura direta da TUI.
 
 - Guia de contribuição e histórico de versões reunidos em `docs/`, com índice
   de navegação em `docs/README.md` e referências atualizadas.

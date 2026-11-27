@@ -85,6 +85,8 @@ No ícone próximo ao relógio, escolha **Abrir AtaFlow** quando quiser usar a T
 Fechar a interface mantém o MCP funcionando; sair da bandeja encerra o HTTP.
 As preferências MCP já salvas são preservadas. Veja [o guia da bandeja](docs/tray.md)
 para configuração, estados do menu e atalho sem janela de console.
+O script `scripts/iniciar_ataflow.bat` também inicia a bandeja. Execute
+`scripts/criar_atalho.bat` para atualizar o mesmo atalho **AtaFlow** na Área de Trabalho.
 
 ### Resumos em outros chats (MCP)
 

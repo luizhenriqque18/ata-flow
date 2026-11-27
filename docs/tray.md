@@ -12,6 +12,10 @@ uv sync --locked --extra dev
 uv run ataflow-tray
 ```
 
+Para iniciar por script, inclusive com duplo clique no Explorador, use
+`scripts/iniciar_ataflow.bat`. Ele chama o Python do ambiente virtual sem abrir
+uma janela de console para a bandeja.
+
 O ícone do AtaFlow aparece próximo ao relógio do Windows. Se a interface antiga
 ou o HTTP independente estiver usando a mesma porta, feche essa instância antes
 de iniciar a bandeja. As entradas `uv run ataflow`, `transcriber` e
@@ -68,15 +72,26 @@ o arquivo para iniciar novamente.
 
 ## Atalho sem janela de console
 
-Para criar um atalho adicional na Área de Trabalho, execute explicitamente:
+Para criar ou atualizar o mesmo atalho **AtaFlow** na Área de Trabalho, execute:
 
 ```powershell
-scripts/criar_atalho.bat -Bandeja
+scripts/criar_atalho.bat
 ```
 
-O novo atalho **AtaFlow Bandeja** usa `pythonw.exe` e o ícone de `assets/`.
-O script sem parâmetros continua criando o atalho tradicional para a interface.
-A atualização do código não modifica atalhos existentes automaticamente.
+O atalho passa a abrir a bandeja usando `pythonw.exe`, preservando o nome e o ícone.
+O parâmetro `-Bandeja` continua aceito e usa o mesmo atalho. Não é criado um segundo
+atalho. Para voltar à abertura direta da interface, execute
+`scripts/criar_atalho.bat -Interface`.
+
+O script de inicialização também pode ser executado diretamente:
+
+```powershell
+scripts/iniciar_ataflow.bat
+```
+
+Não é preciso manter um terminal aberto. Os scripts pressupõem que as dependências
+já foram instaladas com `uv sync --locked --extra dev`. Eles não configuram uma
+inicialização automática com o Windows.
 
 ## Implementação e validação
 
