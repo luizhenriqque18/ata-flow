@@ -26,6 +26,8 @@ na sessão atual têm prioridade sobre as convenções deste arquivo.
   de configurações MCP existentes. Não sobrescreva dados em conflitos.
 - Nunca versione `.env`, tokens, preferências ou reuniões. Testes devem usar dados
   sintéticos e `ATAFLOW_HOME` isolado, como em `tests/conftest.py`.
+- No modo bandeja, o MCP HTTP pertence a ataflow.desktop; a interface usa
+  --external-mcp. Não encerre a TUI à força ao sair da bandeja. Veja docs/tray.md.
 - Preserve a abstração `STTStrategy`, a finalização completa de `SessionManager`
   antes da ata e o serviço de geração independente da interface. O MCP é de leitura.
 

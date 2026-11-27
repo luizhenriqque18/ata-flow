@@ -78,6 +78,14 @@ do catálogo, escolha outro explicitamente ou atualize suas preferências.
 
 ## 💻 Como Usar no Dia a Dia
 
+### Iniciar pela bandeja (Windows)
+
+Execute `uv run ataflow-tray` para manter o MCP HTTP ativo sem abrir a interface.
+No ícone próximo ao relógio, escolha **Abrir AtaFlow** quando quiser usar a TUI.
+Fechar a interface mantém o MCP funcionando; sair da bandeja encerra o HTTP.
+As preferências MCP já salvas são preservadas. Veja [o guia da bandeja](docs/tray.md)
+para configuração, estados do menu e atalho sem janela de console.
+
 ### Resumos em outros chats (MCP)
 
 Abra **Servidor MCP** no painel inicial para ativar/desativar o acesso local aos

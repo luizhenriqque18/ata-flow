@@ -5,6 +5,10 @@ ou **Streamable HTTP** (para outro computador). Ambos são somente de leitura,
 sem chave Gemini ou necessidade de carregar Whisper. As instâncias consultam a
 mesma configuração salva.
 
+No Windows, `uv run ataflow-tray` mantém o HTTP em segundo plano e oferece
+**Abrir AtaFlow** para a interface. Nesse fluxo, fechar a TUI não encerra o MCP.
+Veja [a bandeja](tray.md). As conexões stdio continuam pertencendo aos clientes.
+
 ## Configurar no AtaFlow
 
 1. Atualize as dependências com `uv sync` e abra `uv run ataflow`.
@@ -45,8 +49,10 @@ Na máquina que contém os resumos:
    **Rede — outros clientes** e copie a conexão para o outro computador.
 
 O endpoint do exemplo é `http://192.168.1.10:8765/mcp`. A escuta começa ao salvar
-e volta a iniciar ao abrir o AtaFlow com o acesso e a rede ativados. Mantenha o
-AtaFlow aberto. Não execute simultaneamente o modo independente na mesma porta.
+e volta a iniciar ao abrir o AtaFlow com o acesso e a rede ativados. Mantenha a
+interface ou a bandeja aberta, conforme o modo escolhido. Não execute dois
+gerenciadores HTTP na mesma porta; abra a interface pelo menu da bandeja ou com
+`--external-mcp` quando ela já estiver ativa.
 O painel informa erros como porta em uso ou IP inexistente; as preferências
 continuam salvas para correção. O indicador mostra se a escuta realmente iniciou.
 

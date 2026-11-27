@@ -45,3 +45,19 @@ def test_installed_console_entries(tmp_path, command):
     )
     assert result.returncode == 0, result.stderr
     assert "AtaFlow" in result.stdout
+
+
+def test_installed_tray_help_does_not_start_services(tmp_path):
+    executable = Path(sys.executable).parent / (
+        "ataflow-tray.exe" if os.name == "nt" else "ataflow-tray"
+    )
+    result = subprocess.run(
+        [str(executable), "--help"],
+        cwd=tmp_path,
+        env={**os.environ, "ATAFLOW_HOME": str(tmp_path)},
+        capture_output=True,
+        text=True,
+        timeout=20,
+    )
+    assert result.returncode == 0, result.stderr
+    assert not (tmp_path / "var").exists()

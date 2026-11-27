@@ -145,7 +145,12 @@ class MCPManagerScreen(Screen):
     def refresh_network_status(self) -> None:
         service = getattr(self.app, "mcp_http_service", None)
         running = service is not None and service.running
-        status = "HTTP ativo" if running else "HTTP parado"
+        external = bool(getattr(getattr(self.app, "args", None), "external_mcp", False))
+        status = (
+            "HTTP gerenciado pela bandeja"
+            if external
+            else ("HTTP ativo" if running else "HTTP parado")
+        )
         if running:
             try:
                 status += f" — {self.store.load().http_url()}"

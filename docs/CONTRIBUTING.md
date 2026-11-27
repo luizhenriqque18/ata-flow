@@ -28,6 +28,7 @@ src/
 ├── ataflow/
 │   ├── cli.py               # App Textual, navegação e argumentos
 │   ├── paths.py             # Localização dos arquivos locais
+│   ├── desktop/             # Bandeja, instância única e controlador MCP/TUI
 │   ├── recording/
 │   │   ├── capture.py       # Captura WASAPI
 │   │   └── session.py       # Ciclo de vida e filas de transcrição
@@ -47,7 +48,9 @@ Instale o projeto com uv sync após alterar a estrutura ou os comandos em
 pyproject.toml. Os pacotes são importados da instalação, sem modificar sys.path
 nos testes. O wheel inclui os três pacotes e o tema TCSS.
 
-As entradas oficiais são `uv run ataflow` e `uv run ataflow-mcp`. O comando
+As entradas oficiais são `uv run ataflow`, `uv run ataflow-mcp` e, no Windows,
+`uv run ataflow-tray`. Veja [a bandeja](tray.md) para o fluxo MCP persistente.
+O comando
 `transcriber` permanece como alias. Os scripts main.py e ataflow_mcp.py na raiz
 são adaptadores para atalhos e conexões MCP existentes.
 

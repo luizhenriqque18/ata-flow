@@ -13,7 +13,8 @@ var/
 ├── model_preferences.json    # Favoritos, padrão, catálogo e testes Gemini
 ├── mcp_preferences.json      # Acesso MCP, pasta compartilhada e token
 └── logs/
-    └── transcriber.log
+    ├── transcriber.log
+    └── tray.log             # Log da bandeja, com rotação
 ```
 
 var é ignorado pelo Git e deve ser incluído no seu backup pessoal. O .env continua
@@ -66,3 +67,5 @@ os arquivos legados e novos antes de removê-la e iniciar novamente.
 Atalhos existentes para main.py continuam abrindo a aplicação após uv sync.
 Para criar ou atualizar o atalho, inclusive o caminho do ícone, execute
 scripts/criar_atalho.bat. O novo atalho usa python -m ataflow e assets/icone.ico.
+Para o fluxo de bandeja, `scripts/criar_atalho.bat -Bandeja` cria um atalho
+adicional com pythonw.exe. Veja [o guia da bandeja](tray.md).

@@ -222,7 +222,7 @@ class AtaFlowApp(AgyApp):
         self._devices = devices
         self.initial_selection = initial_selection
         self.summary_service = summary_service or GenerateMeetingSummary()
-        self.mcp_http_service = MCPHTTPService()
+        self.mcp_http_service = None if getattr(args, "external_mcp", False) else MCPHTTPService()
 
     def compose(self) -> ComposeResult:
         # O compose do App fica vazio: as Screens cuidam de Header/Footer.
@@ -239,13 +239,15 @@ class AtaFlowApp(AgyApp):
             )
         else:
             await self.push_screen(DashboardScreen())
-        try:
-            await self.mcp_http_service.apply()
-        except (ValueError, OSError) as exc:
-            self.notify(f"Servidor MCP HTTP não iniciou: {exc}", severity="error")
+        if self.mcp_http_service is not None:
+            try:
+                await self.mcp_http_service.apply()
+            except (ValueError, OSError) as exc:
+                self.notify(f"Servidor MCP HTTP não iniciou: {exc}", severity="error")
 
     async def on_unmount(self) -> None:
-        await self.mcp_http_service.stop()
+        if self.mcp_http_service is not None:
+            await self.mcp_http_service.stop()
 
     async def action_quit(self) -> None:
         for screen in self.screen_stack:
@@ -401,6 +403,11 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--provider", choices=["gemini"], default=default_provider)
     p.add_argument("--list-devices", action="store_true")
     p.add_argument("--list-llms", action="store_true")
+    p.add_argument(
+        "--external-mcp",
+        action="store_true",
+        help="Deixa o servidor HTTP sob controle da bandeja",
+    )
     return p.parse_args()
 
 

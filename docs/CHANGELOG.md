@@ -2,6 +2,13 @@
 
 ## Em desenvolvimento
 
+- Bandeja Windows com `ataflow-tray`, MCP HTTP independente da interface e ação
+  **Abrir AtaFlow**. O servidor respeita e reaplica as preferências existentes.
+- A interface aberta pela bandeja não disputa a porta HTTP; fechar a TUI mantém
+  o MCP ativo. Sair da bandeja encerra HTTP sem interromper gravações da TUI.
+- Atalho opcional `scripts/criar_atalho.bat -Bandeja`, trava por base de dados,
+  ícone incluído no wheel e log com rotação. Entradas e atalhos antigos preservados.
+
 - Guia de contribuição e histórico de versões reunidos em `docs/`, com índice
   de navegação em `docs/README.md` e referências atualizadas.
 - Design original e walkthrough separados em `docs/history/` como registros
